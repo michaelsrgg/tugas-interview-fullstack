@@ -1,0 +1,61 @@
+<div class="container" style="padding: 20px;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2 style="font-weight: bold; font-size: 24px; margin: 0;">Daftar Tugas (Task Manager)</h2>
+    <button (click)="goToCreateForm()" style="background-color: #28a745; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; font-weight: bold;">
+      + Tambah Tugas Baru
+    </button>
+  </div>
+
+  <div style="margin-bottom: 20px; text-align: left; background-color: #f8f9fa; padding: 10px; border-radius: 4px; border: 1px solid #dee2e6;">
+    <label for="statusFilter" style="font-weight: bold; margin-right: 10px; color: #495057;">Filter Berdasarkan Status:</label>
+    <select 
+      id="statusFilter" 
+      [(ngModel)]="selectedStatus" 
+      style="padding: 6px 12px; border-radius: 4px; border: 1px solid #ced4da; background-color: white; color: #495057; cursor: pointer;">
+      <option value="all">Semua Tugas</option>
+      <option value="pending">Pending</option>
+      <option value="in_progress">In Progress</option>
+      <option value="done">Done</option>
+    </select>
+  </div>
+
+  <div *ngIf="isLoading && tasks.length === 0" style="text-align: center; margin-top: 40px; font-style: italic; color: #666;">
+    <p>Sedang mengambil data dari server...</p>
+  </div>
+
+  <div *ngIf="filteredTasks.length > 0" style="margin-top: 20px;">
+    <table style="width: 100%; border-collapse: collapse; text-align: left; background-color: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+      <thead style="background-color: #f8f9fa; border-bottom: 2px solid #dee2e6;">
+        <tr>
+          <th style="padding: 12px; font-weight: bold; border: 1px solid #dee2e6;">ID</th>
+          <th style="padding: 12px; font-weight: bold; border: 1px solid #dee2e6;">Judul Task</th>
+          <th style="padding: 12px; font-weight: bold; border: 1px solid #dee2e6;">Deskripsi</th>
+          <th style="padding: 12px; font-weight: bold; border: 1px solid #dee2e6;">Status</th>
+          <th style="padding: 12px; font-weight: bold; border: 1px solid #dee2e6; text-align: center;">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let task of filteredTasks" style="border-bottom: 1px solid #dee2e6;">
+          <td style="padding: 12px; border: 1px solid #dee2e6;">{{ task.id }}</td>
+          <td style="padding: 12px; border: 1px solid #dee2e6; font-weight: 500;">{{ task.title }}</td>
+          <td style="padding: 12px; border: 1px solid #dee2e6; color: #555;">{{ task.description }}</td>
+          <td style="padding: 12px; border: 1px solid #dee2e6;">
+            <span style="padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; background-color: #e2e3e5; color: #383d41;">
+              {{ task.status }}
+            </span>
+          </td>
+          <td style="padding: 12px; border: 1px solid #dee2e6; text-align: center;">
+            <button (click)="goToDetail(task.id)" style="background-color: #17a2b8; color: white; border: none; padding: 5px 10px; margin-right: 5px; border-radius: 3px; cursor: pointer;">Detail</button>
+            <button (click)="goToEditForm(task.id)" style="background-color: #ffc107; color: black; border: none; padding: 5px 10px; margin-right: 5px; border-radius: 3px; cursor: pointer;">Edit</button>
+            <button (click)="deleteTask(task.id)" style="background-color: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer;">Hapus</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!isLoading && filteredTasks.length === 0" style="text-align: center; margin-top: 40px; color: #666;">
+    <p *ngIf="tasks.length === 0">Belum ada tugas yang terdaftar. Silakan klik tombol di atas untuk menambah tugas baru!</p>
+    <p *ngIf="tasks.length > 0">Tidak ada tugas dengan status "{{ selectedStatus }}" ditemukan.</p>
+  </div>
+</div>
